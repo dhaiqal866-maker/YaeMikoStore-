@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YaeMikoStore</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#090d19;--card:#131b2d;--card2:#1a2439;--line:#293550;--pink:#e9a5c7;--white:#f8f6fb;--muted:#8994ab}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{height:75px;background:#0c1221ed;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;backdrop-filter:blur(16px)}
+.nav{max-width:1250px;height:100%;margin:auto;padding:0 22px;display:flex;align-items:center;gap:25px}
+.logo{font-size:20px;font-weight:900;white-space:nowrap;letter-spacing:-1px}.logo span{color:var(--pink)}
+.search{flex:1;max-width:430px;background:#182137;border:1px solid var(--line);padding:13px 16px;border-radius:11px;color:white;outline:none}
+.navlinks{display:flex;gap:22px;margin-left:auto}
+.navlinks button{background:none;border:0;color:#aeb8ca;font-size:12px}
+.navlinks button:hover{color:var(--pink)}
+.userbtn{border:1px solid #39445f;background:#202b43;color:white;border-radius:10px;padding:11px}
+main{max-width:1250px;margin:auto;padding:24px 22px 90px}
+.categories{display:flex;gap:9px;overflow:auto;padding-bottom:20px;scrollbar-width:none}
+.categories button{background:#151e31;border:1px solid var(--line);color:#aeb8ca;padding:10px 16px;border-radius:9px;font-size:11px;white-space:nowrap}
+.categories button.active,.categories button:hover{background:var(--pink);color:#271827;border-color:var(--pink)}
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:15px;margin-bottom:32px}
+.banner{min-height:235px;border:1px solid #704d6c;border-radius:17px;padding:30px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(110deg,#241b35,#633d5d 65%,#a36b91)}
+.banner.second{background:linear-gradient(110deg,#18243b,#353d68 65%,#76577e);border-color:#454d76}
+.banner:after{content:"";position:absolute;width:280px;height:280px;right:-65px;top:-100px;border-radius:50%;background:#ffffff15;box-shadow:0 0 80px #ffffff18}
+.banner-content{position:relative;z-index:2;max-width:390px}
+.eyebrow{font-size:10px;letter-spacing:3px;color:#f5c9df;font-weight:800}
+.banner h1{font-size:32px;line-height:1.18;margin:14px 0}
+.banner p{font-size:12px;color:#e8dce8;line-height:1.8}
+.banner button{background:#f1c1d9;color:#281829;border:0;padding:11px 17px;border-radius:8px;font-size:11px;font-weight:800}
+.banner-art{position:absolute;right:25px;bottom:5px;font-size:90px;opacity:.7;filter:drop-shadow(0 12px 20px #0005)}
+.section{display:flex;justify-content:space-between;align-items:center;margin:30px 0 15px}
+.section h2{font-size:19px;margin:0}.section p{font-size:10px;color:var(--muted);margin:6px 0 0}
+.section button{background:none;border:0;color:var(--pink);font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:.2s}
+.game:hover{transform:translateY(-5px);border-color:#c987ae;box-shadow:0 12px 30px #e9a5c71a}
+.game img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#252c42}
+.game-info{padding:12px}
+.game-info h3{font-size:12px;margin:0 0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.game-info small{color:var(--muted);font-size:10px}
+.game-info strong{display:block;color:var(--pink);font-size:10px;margin-top:10px}
+.rowgames{display:flex;gap:13px;overflow:auto;padding-bottom:8px}
+.rowgames .game{min-width:150px;width:150px}
+.rowgames .game img{aspect-ratio:1/1}
+.page{display:none}.page.active{display:block}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:22px}
+.back{background:#202a40;color:white;border:1px solid var(--line);padding:10px 14px;border-radius:8px;margin-bottom:17px}
+.detail{display:grid;grid-template-columns:230px 1fr;gap:22px}
+.detail img{width:100%;border-radius:13px}
+.detail h1{font-size:25px;margin:5px 0}
+.detail p{font-size:12px;color:var(--muted);line-height:1.7}
+.packages{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.package{background:#1a253b;border:1px solid #35415c;color:white;text-align:left;padding:14px;border-radius:10px}
+.package.selected{border-color:var(--pink);background:#38263b}
+.package b{font-size:12px;display:block}.package small{display:block;color:var(--pink);margin-top:8px;font-size:10px}
+.field{width:100%;background:#19243a;border:1px solid #34405b;padding:13px;color:white;border-radius:9px;margin:7px 0;outline:none}
+.primary{background:var(--pink);color:#291a29;border:0;padding:13px 18px;border-radius:9px;font-weight:800}
+.full{width:100%;margin-top:10px}
+.orders{display:grid;gap:10px}
+.order{background:#19243a;padding:15px;border:1px solid var(--line);border-radius:10px;font-size:12px}
+.order small{color:var(--muted)}
+.admin-layout{display:grid;grid-template-columns:210px 1fr;gap:17px}
+.sidebar{background:#111a2b;border:1px solid var(--line);border-radius:13px;padding:15px;height:max-content}
+.sidebar button{width:100%;text-align:left;padding:12px;background:none;border:0;color:#b8c1d2;border-radius:8px;font-size:12px}
+.sidebar button:hover,.sidebar button.active{background:#29344d;color:var(--pink)}
+.admin-content{min-width:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:17px}
+.stat{background:#19243a;border:1px solid var(--line);padding:17px;border-radius:11px}
+.stat small{color:var(--muted);font-size:10px}.stat h2{font-size:22px;margin:10px 0 0}
+.admin-section{display:none}.admin-section.active{display:block}
+.upload{border:1px dashed #58647f;border-radius:12px;padding:20px;margin:12px 0;background:#151f33}
+.preview{width:100%;max-height:180px;object-fit:cover;border-radius:10px;display:none;margin-top:12px}
+.admin-game{display:flex;align-items:center;gap:12px;padding:10px;border-bottom:1px solid var(--line)}
+.admin-game img{width:48px;height:48px;object-fit:cover;border-radius:8px}
+.admin-game span{flex:1;font-size:12px}
+.admin-game button{background:#3a2638;border:0;color:#ffc4dc;border-radius:7px;padding:8px}
+footer{border-top:1px solid var(--line);padding:30px;text-align:center;color:#78849d;font-size:11px}
+.bottom{display:none}
+@media(max-width:950px){.grid{grid-template-columns:repeat(4,1fr)}.navlinks{gap:10px}}
+@media(max-width:600px){
+ header{height:62px}.nav{padding:0 12px;gap:9px}.logo{font-size:14px}
+ .navlinks{display:none}.search{font-size:10px;padding:11px;min-width:0}
+ .userbtn{padding:9px}main{padding:14px 12px 95px}
+ .hero{grid-template-columns:1fr 1fr;gap:9px;margin-bottom:24px}
+ .banner{min-height:145px;padding:13px;border-radius:12px}
+ .banner h1{font-size:17px;margin:9px 0}.banner p{font-size:9px}
+ .banner-art{font-size:38px;right:7px;bottom:2px}
+ .eyebrow{font-size:7px;letter-spacing:1px}.banner button{font-size:9px;padding:8px}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+ .game-info{padding:9px 7px}.game-info h3{font-size:10px}
+ .game-info small,.game-info strong{font-size:9px}
+ .rowgames .game{min-width:112px;width:112px}
+ .section{margin:24px 0 12px}.section h2{font-size:16px}
+ .detail{grid-template-columns:100px 1fr;gap:13px}
+ .detail h1{font-size:19px}.packages{grid-template-columns:repeat(2,1fr)}
+ .admin-layout{grid-template-columns:1fr}
+ .sidebar{display:flex;overflow:auto;gap:5px}
+ .sidebar button{white-space:nowrap;width:auto}
+ .stats{grid-template-columns:repeat(3,1fr);gap:6px}
+ .stat{padding:10px}.stat h2{font-size:17px}
+ .stat small{font-size:8px}
+ .bottom{display:flex;position:fixed;bottom:0;left:0;right:0;justify-content:space-around;background:#10182af5;border-top:1px solid var(--line);padding:11px 4px calc(11px + env(safe-area-inset-bottom));z-index:15}
+ .bottom button{background:none;border:0;color:#aeb8ca;font-size:9px}
+ .bottom b{display:block;font-size:18px;margin-bottom:3px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="nav">
+<div class="logo">YAE<span>MIKO</span>STORE</div>
+<input class="search" id="search" placeholder="⌕ Search games...">
+<div class="navlinks">
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('home');document.getElementById('allgames').scrollIntoView()">Games</button>
+<button onclick="showPage('orders')">Orders</button>
+<button onclick="showPage('profile')">Account</button>
+<button onclick="showPage('admin')">Admin</button>
+</div>
+<button class="userbtn" onclick="showPage('profile')">♙</button>
+</div>
+</header>
+
+<main>
+<section id="home" class="page active">
+<div class="categories" id="categories">
+<button class="active" data-cat="All">All Games</button>
+<button data-cat="MOBA">MOBA</button>
+<button data-cat="Battle Royale">Battle Royale</button>
+<button data-cat="FPS">FPS</button>
+<button data-cat="RPG">RPG & Anime</button>
+<button data-cat="Strategy">Strategy</button>
+<button data-cat="Voucher">Voucher</button>
+</div>
+
+<div class="hero">
+<div class="banner">
+<div class="banner-content">
+<div class="eyebrow">WELCOME TO YAE MIKO STORE</div>
+<h1>Your Game.<br>Your Adventure.</h1>
+<p>Everything you need for your favourite games, all in one place.</p>
+<button onclick="document.getElementById('allgames').scrollIntoView()">EXPLORE GAMES ↗</button>
+</div><div class="banner-art">🌸</div>
+</div>
+<div class="banner second">
+<div class="banner-content">
+<div class="eyebrow">SPECIAL COLLECTION</div>
+<h1>Ready to<br>Level Up?</h1>
+<p>Discover your favourite digital products.</p>
+<button onclick="document.getElementById('allgames').scrollIntoView()">SHOP NOW ↗</button>
+</div><div class="banner-art">✦</div>
+</div>
+</div>
+
+<div class="section"><div><h2>Most Hunted</h2><p>Popular games for you</p></div></div>
+<div class="rowgames" id="popular"></div>
+<div class="section" id="allgames"><div><h2>All Games</h2><p>Choose your favourite game</p></div></div>
+<div class="grid" id="gamegrid"></div>
+</section>
+
+<section id="product" class="page">
+<button class="back" onclick="showPage('home')">← Back to games</button>
+<div class="panel detail">
+<img id="detailimg" src="" alt="Game cover">
+<div>
+<div class="eyebrow">GAME TOP UP</div>
+<h1 id="detailname"></h1>
+<p>Select a package and enter your game account details.</p>
+<h3 style="font-size:13px">Select Package</h3>
+<div class="packages" id="packages"></div>
+<h3 style="font-size:13px">Account Details</h3>
+<input class="field" id="playerid" placeholder="Player ID">
+<input class="field" id="serverid" placeholder="Server ID (if required)">
+<button class="primary full" onclick="createOrder()">Continue →</button>
+</div>
+</div>
+</section>
+
+<section id="orders" class="page">
+<div class="section"><div><h2>My Orders</h2><p>Your demo order history</p></div></div>
+<div class="orders" id="orderlist"><div class="panel">No orders yet.</div></div>
+</section>
+
+<section id="profile" class="page">
+<div class="section"><div><h2>My Account</h2><p>Your YaeMikoStore profile</p></div></div>
+<div class="panel">
+<div style="font-size:35px">♙</div>
+<h2 style="font-size:19px">Welcome, Player!</h2>
+<p style="font-size:12px;color:var(--muted)">Your account dashboard.</p>
+<input class="field" placeholder="Your display name">
+<input class="field" placeholder="Email address">
+<button class="primary" onclick="alert('Profile demo only.')">Save Profile</button>
+</div>
+</section>
+
+<section id="admin" class="page">
+<div class="section"><div><h2>Admin Dashboard</h2><p>Manage your store content</p></div><span style="color:var(--pink);font-size:10px">DEMO MODE</span></div>
+<div class="admin-layout">
+<div class="sidebar">
+<button class="active" onclick="adminTab('overview',this)">▦ Overview</button>
+<button onclick="adminTab('banners',this)">▧ Banners</button>
+<button onclick="adminTab('games',this)">🎮 Games</button>
+<button onclick="adminTab('settings',this)">⚙ Settings</button>
+</div>
+<div class="admin-content">
+<div id="overview" class="admin-section active">
+<div class="stats">
+<div class="stat"><small>Total Games</small><h2 id="statgames">12</h2></div>
+<div class="stat"><small>Demo Orders</small><h2 id="statorders">0</h2></div>
+<div class="stat"><small>Store Status</small><h2 style="font-size:16px;color:#a8e5b9">Active</h2></div>
+</div>
+<div class="panel"><h3 style="font-size:14px">Welcome to your dashboard</h3><p style="color:var(--muted);font-size:11px;line-height:1.8">Manage your homepage banners, game catalogue and store appearance here. Changes are previewed in this browser only.</p></div>
+</div>
+
+<div id="banners" class="admin-section panel">
+<h3 style="font-size:15px">Image Banner</h3>
+<p style="font-size:11px;color:var(--muted)">Upload your homepage image banner.</p>
+<div class="upload">
+<input type="file" accept="image/*" onchange="previewFile(this,'imagepreview','imagebanner')">
+<img id="imagepreview" class="preview">
+</div>
+<h3 style="font-size:15px;margin-top:24px">Video Banner</h3>
+<p style="font-size:11px;color:var(--muted)">Upload a looping video banner.</p>
+<div class="upload">
+<input type="file" accept="video/*" onchange="previewVideo(this)">
+<video id="videopreview" class="preview" controls muted loop></video>
+</div>
+<button class="primary" onclick="alert('Preview available in this browser. Connect backend to publish permanently.')">Save Banner</button>
+</div>
+
+<div id="games" class="admin-section panel">
+<h3 style="font-size:15px">Game Catalogue</h3>
+<div id="admingames"></div>
+<h3 style="font-size:14px;margin-top:22px">Add New Game</h3>
+<input class="field" id="newname" placeholder="Game name">
+<select class="field" id="newcat">
+<option>MOBA</option><option>Battle Royale</option><option>FPS</option><option>RPG</option><option>Strategy</option><option>Voucher</option>
+</select>
+<input class="field" id="newimage" placeholder="Image URL">
+<button class="primary" onclick="addGame()">+ Add Game</button>
+</div>
+
+<div id="settings" class="admin-section panel">
+<h3 style="font-size:15px">Store Settings</h3>
+<label style="font-size:11px;color:var(--muted)">Store name</label>
+<input class="field" value="YaeMikoStore">
+<label style="font-size:11px;color:var(--muted)">Store description</label>
+<input class="field" value="Your Game. Your Adventure.">
+<label style="font-size:11px;color:var(--muted)">Accent colour</label>
+<input class="field" type="color" value="#e9a5c7">
+<button class="primary" onclick="alert('Demo settings only.')">Save Settings</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="logo">YAE<span>MIKO</span>STORE</div>
+<p>Your Game. Your Adventure.</p>
+© 2026 YaeMikoStore. All rights reserved.
+</footer>
+
+<div class="bottom">
+<button onclick="showPage('home')"><b>⌂</b>Home</button>
+<button onclick="showPage('home');document.getElementById('allgames').scrollIntoView()"><b>▦</b>Games</button>
+<button onclick="showPage('orders')"><b>▤</b>Orders</button>
+<button onclick="showPage('profile')"><b>♙</b>Account</button>
+</div>
+
+<script>
+let games=[
+{name:"Mobile Legends",cat:"MOBA",img:"https://placehold.co/500x500/30243c/ffffff?text=Mobile+Legends"},
+{name:"Free Fire",cat:"Battle Royale",img:"https://placehold.co/500x500/382b32/ffffff?text=Free+Fire"},
+{name:"PUBG Mobile",cat:"Battle Royale",img:"https://placehold.co/500x500/303746/ffffff?text=PUBG+Mobile"},
+{name:"Genshin Impact",cat:"RPG",img:"https://placehold.co/500x500/35413e/ffffff?text=Genshin+Impact"},
+{name:"Honor of Kings",cat:"MOBA",img:"https://placehold.co/500x500/303c51/ffffff?text=Honor+of+Kings"},
+{name:"Call of Duty Mobile",cat:"FPS",img:"https://placehold.co/500x500/393a35/ffffff?text=Call+of+Duty"},
+{name:"Honkai Star Rail",cat:"RPG",img:"https://placehold.co/500x500/393047/ffffff?text=Honkai+Star+Rail"},
+{name:"Valorant",cat:"FPS",img:"https://placehold.co/500x500/4a303b/ffffff?text=Valorant"},
+{name:"Roblox",cat:"Voucher",img:"https://placehold.co/500x500/333b49/ffffff?text=Roblox"},
+{name:"Wuthering Waves",cat:"RPG",img:"https://placehold.co/500x500/293c48/ffffff?text=Wuthering+Waves"},
+{name:"Clash of Clans",cat:"Strategy",img:"https://placehold.co/500x500/354638/ffffff?text=Clash+of+Clans"},
+{name:"Zenless Zone Zero",cat:"RPG",img:"https://placehold.co/500x500/43343b/ffffff?text=Zenless+Zone+Zero"}
+];
+const packs={
+"Mobile Legends":["86 Diamonds","172 Diamonds","257 Diamonds","344 Diamonds","429 Diamonds","Weekly Pass"],
+"Free Fire":["70 Diamonds","140 Diamonds","355 Diamonds","720 Diamonds"],
+"PUBG Mobile":["60 UC","325 UC","660 UC","1800 UC"],
+"Genshin Impact":["60 Genesis Crystals","Blessing of the Welkin Moon","980 Crystals"],
+"Honor of Kings":["80 Tokens","240 Tokens","400 Tokens"],
+"Roblox":["Robux Package 1","Robux Package 2","Robux Package 3"]
+};
+let category="All",selectedGame=null,selectedPackage="",orders=[];
+function card(g){return `<div class="game" onclick="openGame('${g.name.replace(/'/g,"\\'")}')"><img src="${g.img}" alt="${g.name}" loading="lazy"><div class="game-info"><h3>${g.name}</h3><small>${g.cat}</small><strong>VIEW PACKAGES →</strong></div></div>`}
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+let list=games.filter(g=>(category==="All"||g.cat===category)&&g.name.toLowerCase().includes(q));
+document.getElementById("popular").innerHTML=games.slice(0,7).map(card).join("");
+document.getElementById("gamegrid").innerHTML=list.map(card).join("")||"<p>No games found.</p>";
+document.getElementById("statgames").textContent=games.length;
+renderAdminGames();
+}
+document.getElementById("search").addEventListener("input",render);
+document.querySelectorAll("#categories button").forEach(b=>b.onclick=()=>{
+document.querySelectorAll("#categories button").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");category=b.dataset.cat;render();
+});
+function showPage(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+window.scrollTo(0,0);
+}
+function openGame(name){
+selectedGame=games.find(g=>g.name===name);
+selectedPackage="";
+document.getElementById("detailname").textContent=name;
+document.getElementById("detailimg").src=selectedGame.img;
+let list=packs[name]||["Package 1","Package 2","Package 3"];
+document.getElementById("packages").innerHTML=list.map(p=>`<button class="package" onclick="choosePackage(this,'${p}')"><b>${p}</b><small>Price coming soon</small></button>`).join("");
+document.getElementById("playerid").value="";
+document.getElementById("serverid").value="";
+showPage("product");
+}
+function choosePackage(el,p){
+document.querySelectorAll(".package").forEach(x=>x.classList.remove("selected"));
+el.classList.add("selected");selectedPackage=p;
+}
+function createOrder(){
+let id=document.getElementById("playerid").value.trim();
+if(!selectedPackage)return alert("Please select a package.");
+if(!id)return alert("Please enter your Player ID.");
+orders.unshift({game:selectedGame.name,pack:selectedPackage,id:id,server:document.getElementById("serverid").value,status:"Pending demo"});
+document.getElementById("statorders").textContent=orders.length;
+renderOrders();showPage("orders");
+}
+function renderOrders(){
+document.getElementById("orderlist").innerHTML=orders.length?orders.map((o,i)=>`<div class="order"><b>${o.game}</b><p>${o.pack}</p><small>Player ID: ${o.id} ${o.server?" | Server: "+o.server:""}</small><p style="color:var(--pink)">#DEMO-${1000+i} · ${o.status}</p></div>`).join(""):"<div class='panel'>No orders yet.</div>";
+}
+function adminTab(id,btn){
+document.querySelectorAll(".admin-section").forEach(x=>x.classList.remove("active"));
+document.querySelectorAll(".sidebar button").forEach(x=>x.classList.remove("active"));
+document.getElementById(id).classList.add("active");btn.classList.add("active");
+}
+function renderAdminGames(){
+let el=document.getElementById("admingames");
+if(!el)return;
+el.innerHTML=games.map((g,i)=>`<div class="admin-game"><img s
